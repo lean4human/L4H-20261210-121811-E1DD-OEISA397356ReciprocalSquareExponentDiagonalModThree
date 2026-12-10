@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121811-E1DD-OEISA397356ReciprocalSquareExponentDiagonalModThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)\\in\\mathbb{Z}[[x]]$ be the ordinary generating series of OEIS A397356 and write $B(x)=1/A(x)$. The series is defined by $A(0)=A^\\prime(0)=1$ and the reciprocal diagonal condition below. Write $a(n)=[x^n]A(x)$. Is it true that for every $n\\ge 0$, $3\\nmid a(n)$ if and only if $2(n+1)=3^u+3^v$ for some nonnegative integers $u$ and $v$?",
+          "title": "Hanna’s modulo 3 conjecture for OEIS A397356",
+          "value": "The criterion identifies exactly which coefficients survive reduction modulo 3 using only the index and sums of powers of 3."
+        },
+        "zh": {
+          "statement": "设 $A(x)\\in\\mathbb{Z}[[x]]$ 是 OEIS A397356 的普通生成函数，记 $B(x)=1/A(x)$。级数由 $A(0)=A^\\prime(0)=1$ 和下列倒数幂的对角系数条件确定。记 $a(n)=[x^n]A(x)$。是否对每个 $n\\ge 0$，$3\\nmid a(n)$ 当且仅当存在非负整数 $u,v$ 使得 $2(n+1)=3^u+3^v$？",
+          "title": "Hanna 的 OEIS A397356 模 3 猜想",
+          "value": "这一判别只需考察下标与两个 3 的幂之和，即可确定哪些系数在模 3 下非零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A397356, COMMENTS, second conjecture. The defining diagonal is in NAME, the index starts at zero in OFFSET, and EXAMPLE lists the generating series.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A397356. TrureTuring proves both implications for every nonnegative index in the pinned declaration a397356_mod_three.",
+        "revision": "7ceee67f8d84a012d2f9e424a8b1e659505a1574",
+        "sha256": "fa22d6700dacaa79437b085cd988c2211e28f92b3ffc26315c7bd495786d0586"
+      },
+      "state": "preparing",
+      "target_digest": "6e487d0e3b42c8681670f5d23f0b69d761bdbad7611865965fabf4d45b19152f"
+    }
+  }
 }
