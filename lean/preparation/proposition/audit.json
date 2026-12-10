@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The degree-zero coefficient of B is one. The product equation then forces the degree-zero coefficient of A to be one.",
+      "clause": "integer-reciprocal",
+      "conclusion": "The coefficient tested by the conjecture comes from A. The use of B in the diagonal expresses the reciprocal powers in the source.",
+      "definitions": "The NAME formula uses reciprocal powers of A. In the commutative ring of formal power series over the integers the product B times A equals one exactly when B is the formal reciprocal of A.",
+      "dependencies": "The product and unit are the usual operations in Mathlib PowerSeries over the integers. The formal reciprocal follows from commutativity and invertibility of the normalized series.",
+      "hypotheses": "The premise B times A equals one is the inverse equation. The constant and linear coefficient conditions and the higher-degree diagonal appear in the following premises.",
+      "nonvacuity": "The fixed generating_equation lemma gives reciprocalSeries times generatingSeries equal to one over the integers. The two series instantiate the quantified inverse pair.",
+      "quantifiers": "Both A and B range over all integer formal power series. The inverse requirement is a premise on the pair before the universal index in the conclusion.",
+      "scope_and_credit": "This clause translates the shared defining setup in Hanna’s NAME and EXAMPLE entries. The fixed existence and uniqueness facts belong to the TrureTuring formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees zero and one are set by this normalization. The diagonal premise begins at degree two, and the conjecture still tests the coefficients at zero and one.",
+      "clause": "constant-and-linear-normalization",
+      "conclusion": "The two Lean coefficient premises preserve both initial conditions in NAME and select the normalized reciprocal of the OEIS series.",
+      "definitions": "The value of A at zero is its constant coefficient and the value of its formal derivative at zero is its linear coefficient. The inverse equation makes these correspond to the first two coefficients of B.",
+      "dependencies": "The equivalence uses the coefficients of the product at degrees zero and one and the meaning of the linear coefficient in a formal derivative.",
+      "hypotheses": "From the product coefficients at zero and one, b0 a0 = 1 and b0 a1 + b1 a0 = 0. Thus a0 = a1 = 1 is equivalent to b0 = 1 and b1 = -1.",
+      "nonvacuity": "The pinned reciprocal_zero and reciprocal_one facts give these exact coefficients for reciprocalSeries. EXAMPLE gives matching initial terms of A and its reciprocal.",
+      "quantifiers": "The two coefficient equations are imposed on each pair before the diagonal condition and apply to the same A and B.",
+      "scope_and_credit": "Hanna supplies the initial conditions in the OEIS NAME and EXAMPLE. The reciprocal normalization is the equivalent form used by the fixed Lean declarations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first diagonal is at m = 2, comparing powers four and three. Natural subtraction agrees with ordinary subtraction on the entire domain m > 1.",
+      "clause": "reciprocal-square-diagonal",
+      "conclusion": "The Lean hypothesis equates the two diagonal entries. It selects the series before the divisibility equivalence is asserted.",
+      "definitions": "With B the formal inverse of A, the source reciprocal powers are B raised to m squared and to m squared minus one. The brackets extract the degree-m coefficient.",
+      "dependencies": "This premise uses PowerSeries.coeff and natural powers of a formal series. The inverse premise permits replacing each source reciprocal power by the corresponding B power.",
+      "hypotheses": "Both coefficient operators are applied at the same degree m. The sole degree condition is 1 < m and both exponents are natural there.",
+      "nonvacuity": "The exact diagonal condition is a conjunct of the fixed generating_equation theorem for the canonical reciprocal.",
+      "quantifiers": "For every integer degree m greater than one the source imposes the same equality. Natural degrees with 1 < m cover precisely that set.",
+      "scope_and_credit": "This is the defining diagonal from Hanna’s NAME, repeated in EXAMPLE. It is shared by both conjectures and is a premise of the registered second conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 normalization gives a(0) = 1 and the power sum is 1 + 1. EXAMPLE gives a(3) = 27, for which twice the successor is 8, outside the power sums.",
+      "clause": "all-indices-mod-three-equivalence",
+      "conclusion": "The Lean iff gives both directions between a nonzero residue modulo three and the power sum. The factor of two multiplies the successor n+1.",
+      "definitions": "The left side tests the integer coefficient of A at degree n for nondivisibility by three. The right side equates 2(n+1) with the sum of two natural powers of three.",
+      "dependencies": "The cited a397356_mod_three declaration gives both directions for the canonical coefficients. The second component of generating_unique identifies the quantified A with that series.",
+      "hypotheses": "The conclusion uses the single series determined by the reciprocal conditions. All natural indices and exponent pairs are retained.",
+      "nonvacuity": "The pinned existence declarations exhibit the normalized pair. Its zeroth coefficient is one, so the nondivisibility condition and the power-sum condition both occur.",
+      "quantifiers": "The criterion ranges over every natural n including zero. On the right it requires the existence of two natural exponents u and v for the same n.",
+      "scope_and_credit": "This is Hanna’s second conjecture in COMMENTS, archived HTML line 202. TrureTuring supplies the prior Lean proof. The separate parity conjecture is at line 200.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial index zero uses the equal zero exponents yielding 1 + 1. At index one the power-sum witness uses the unequal powers 1 and 3.",
+      "clause": "unrestricted-exponents",
+      "conclusion": "Every pair of exponents satisfying the equality is allowed. This retains the complete index classification in the second conjecture.",
+      "definitions": "A sum of two powers counts two terms even when their exponents coincide. The zeroth power is one, consistent with the source comparison to A055235.",
+      "dependencies": "The frozen right side uses natural-number powers and equality. The fixed a397356_mod_three theorem uses the identical existential expression.",
+      "hypotheses": "The OEIS entry specifies a sum of two powers of three and the Lean existential has only the displayed equality as a condition.",
+      "nonvacuity": "The normalized series has coefficient one at both initial indices. The pairs (0,0) and (0,1) witness the respective power sums.",
+      "quantifiers": "The existential quantifiers independently range over natural u and v, including zero. They impose neither ordering nor distinctness.",
+      "scope_and_credit": "This clause explicates the original COMMENTS reference to A055235. TrureTuring’s cited declaration preserves the full exponent domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9fc8066387f4e67e1e6e3df6056b78afe2d03a81dbd3007caa75e1c351195a45",
+  "repository": "lean4human/L4H-20261210-121811-E1DD-OEISA397356ReciprocalSquareExponentDiagonalModThree",
+  "reviewer_operation": "site-review-GCbBW8yDqeqJx_x965gf5RKY8EP-s-uVheg7fmIBBg4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived NAME, OFFSET, and EXAMPLE give the normalized integer series and its reciprocal diagonal. The second COMMENTS entry gives a single equivalence for all indices starting at zero. The frozen README states each condition, and the Lean target has the corresponding integer series, two normalized coefficients, reciprocal diagonal, universal index and full equivalence with two natural exponents. The fixed generating_equation and generating_unique declarations justify the use of every normalized inverse pair. The preceding COMMENTS entry is an independent parity conjecture on the same series, and the asymptotic FORMULA entry is outside the claim. Hanna is credited for the original conjecture and TrureTuring for the later formal solution.",
+  "source_digest": "fa22d6700dacaa79437b085cd988c2211e28f92b3ffc26315c7bd495786d0586",
+  "target_id": "proposition"
+}
