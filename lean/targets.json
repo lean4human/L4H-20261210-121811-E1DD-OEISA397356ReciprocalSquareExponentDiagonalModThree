@@ -24,6 +24,30 @@
           "value": "这一判别只需考察下标与两个 3 的幂之和，即可确定哪些系数在模 3 下非零。"
         }
       },
+      "review": {
+        "boundary_cases": "The diagonal starts at m = 2, while the conclusion starts at n = 0. The expression m squared minus one is positive throughout its domain. The two exponents may be zero or equal, including u = v = 0 at n = 0.",
+        "correspondence": {
+          "conclusion": "For every natural index n, integer divisibility by three is negated on the left. On the right there exist natural exponents u and v with the prescribed sum equal to 2(n+1). The equivalence preserves both implications.",
+          "correspondence": "The frozen statement uses the normalized inverse-pair predicate directly. The fixed generating_equation and reciprocal coefficient declarations provide a pair, and generating_unique identifies every pair satisfying the hypotheses with it.",
+          "definitions": "In NAME and EXAMPLE, A is the ordinary generating series and a(n) its degree-n coefficient. The reciprocal is represented by B with B times A equal to the unit in the integer formal power series ring.",
+          "hypotheses": "The constant and linear terms of A are one. Under the inverse equation this is equivalent to B having constant term one and linear term minus one. The defining coefficient equality holds at every degree m greater than one.",
+          "reviewer": "site-review-GCbBW8yDqeqJx_x965gf5RKY8EP-s-uVheg7fmIBBg4",
+          "scope": "OEIS COMMENTS line 202 is the entire registered question. Line 200 is the separate parity conjecture for the same series. A055235 identifies the index criterion and the asymptotic FORMULA entry is outside this question.",
+          "source_statement": "The archived OEIS A397356 COMMENTS line 202 asserts that, for every n at least zero, a(n) is not a multiple of three precisely when twice its successor is a sum of two powers of three."
+        },
+        "dependencies": "The proposition imports Mathlib and uses its integer formal power series, coefficient and power operations. The fixed TrureTuring lemmas justify the canonical-series identification and supply the separately credited proof citation.",
+        "domains": "The power series and their coefficients are over the integers. Coefficient degrees and the exponents in the definition and conclusion use natural numbers. The original integer condition m greater than one gives precisely the same degrees.",
+        "evidence": {
+          "audit_sha256": "e329f43b141e0104d451e6121ca14cad0e2c5dba11fe3b7a92333901c54d7de3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9fc8066387f4e67e1e6e3df6056b78afe2d03a81dbd3007caa75e1c351195a45"
+        },
+        "nonvacuity": "At the pinned TrureTuring commit the definitions of reciprocalSeries and generatingSeries, the reciprocal coefficient facts, and generating_equation exhibit a pair satisfying all the premises. The source example starts with A = 1 + x + 4x squared.",
+        "preparer": "site-publication-7ceee67f8d84a012d2f9e424a8b1e659505a1574",
+        "reviewer": "site-review-GCbBW8yDqeqJx_x965gf5RKY8EP-s-uVheg7fmIBBg4",
+        "source_sha256": "fa22d6700dacaa79437b085cd988c2211e28f92b3ffc26315c7bd495786d0586",
+        "target_digest": "6e487d0e3b42c8681670f5d23f0b69d761bdbad7611865965fabf4d45b19152f"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "7ceee67f8d84a012d2f9e424a8b1e659505a1574",
         "sha256": "fa22d6700dacaa79437b085cd988c2211e28f92b3ffc26315c7bd495786d0586"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6e487d0e3b42c8681670f5d23f0b69d761bdbad7611865965fabf4d45b19152f"
     }
   }
